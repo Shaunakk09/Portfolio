@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import './portfolio.css';
 import ContributionAtlas from './ContributionAtlas';
 import PitchPlayArt from './PitchPlayArt';
+import { FitronautCover, FitronautScreens } from './FitronautArt';
 
 const GITHUB = 'https://github.com/Shaunakk09';
 const LINKEDIN = 'https://www.linkedin.com/in/shaunakk09/';
@@ -32,7 +33,7 @@ const featured = [
     website:'https://xchange-eosin.vercel.app/', linkLabel:'Explore prototype', kind:'Independent project'
   },
   {
-    id:'pitchplay', number:'03', label:'SPORTS TECH · PRODUCT PREVIEW', title:'PitchPlay',
+    id:'pitchplay', layout:'wide', number:'03', label:'SPORTS TECH · PRODUCT PREVIEW', title:'PitchPlay',
     subtitle:'From a formation on paper to a play in motion.',
     description:'A touch-friendly football tactics studio for coaches, players and analysts. Build formations, draw movement, animate sequences and export plays.',
     metrics:[['4','pitch formats'],['5','movement line types'],['50','documented domain tests']],
@@ -41,6 +42,20 @@ const featured = [
     outcome:'An independent v0.2.0 preview with offline-capable boards and 50 documented domain tests. Cloud accounts and sharing are not enabled yet; the public repository contains the working source.',
     skills:['Product scoping','Workflow UX','Interaction design','React','TypeScript','Canvas','Offline-first','Tactics animation'],
     website:'https://github.com/Shaunakk09/pitchplay', linkLabel:'View PitchPlay source', kind:'Independent product · Early preview'
+  },
+  {
+    id: 'fitronaut', layout: 'wide', number: '04', label: 'FITNESS TECH · MOBILE APP', title: 'Fitronaut',
+    subtitle: 'A fitness coach that adjusts tomorrow’s workout to what you do today.',
+    metrics: [['Train', 'Adaptive workouts'], ['Log', 'Photo food diary'], ['Ask', 'AI coach chat']],
+    challenge: 'A beginner can follow a workout plan, track meals and record sleep in three different apps, then still walk into the gym unsure what to lift. I wanted Fitronaut to answer that question before the first set.',
+    work: [
+      'Designed the Today screen around the next decision a user needs to make. The planned session sits alongside the calories and protein left for the day.',
+      'Built workout progression around completed sets and weekly check-ins. A lifter can change an exercise or ask the coach about a lighter session.',
+      'Made food logging work for Indian meals. A photo of a plate or a familiar portion such as a katori gives the user a starting estimate.'
+    ],
+    outcome: 'The same mobile app connects planning, logging and coaching. A user can review the day’s session, ask for an exercise swap and record the workout that informs their next plan.',
+    skills: ['Product design', 'React Native', 'Expo', 'TypeScript', 'Supabase'],
+    website: 'https://fitronaut.com/', linkLabel: 'Visit Fitronaut', kind: 'Independent mobile product'
   }
 ];
 
@@ -128,11 +143,12 @@ function SitePreview({imageClass=''}){
   </div>;
 }
 function ProjectArt({id}){
+  if(id==='fitronaut')return <FitronautCover/>;
   if(id==='pitchplay')return <PitchPlayArt/>;
   if(id==='printlab')return <div className="feature-art art-printlab"><div className="feature-art-label"><img src={ASSETS+'print-lab-logo.png'} alt="The Print Lab real logo"/><span>BUILT AS A BUSINESS, NOT A MOCKUP</span></div><div className="print-site"><SitePreview/><img className="print-wall-detail" src={ASSETS+'print-lab-wall.jpg'} alt="Real The Print Lab poster collection" loading="lazy"/></div><div className="art-bottom"><span>EXPLORE THE LIVE PRODUCT</span><span>↗</span></div></div>;
   return <div className="feature-art art-xchange"><div className="xchange-label"><span>DESIGNED FOR BETTER CONVERSATIONS</span><img src={ASSETS+'xchange-mark.svg'} alt="XChange icon"/></div><img className="xchange-logo" src={ASSETS+'xchange-lockup.svg'} alt="XChange official logo"/><div className="xchange-roundtable"><div className="round-node node-a">IDEAS</div><div className="round-node node-b">PEOPLE</div><div className="round-node node-c">ROUNDTABLES</div><div className="round-core">✳</div></div><div className="xchange-art-bottom"><span>FROM CONNECTIONS TO CONVERSATIONS.</span><span>↗</span></div></div>;
 }
-function Featured({select}){return <section id="work" className="featured-section wrap"><SectionTitle number="01" eyebrow="FEATURED PRODUCTS" description="A live business and two independent products — with the problems, decisions and technical craft behind each.">I built <em>these.</em></SectionTitle><div className="featured-grid">{featured.map((p,i)=><Reveal key={p.id} className={'feature-card feature-'+p.id} delay={i*110}>
+function Featured({select}){return <section id="work" className="featured-section wrap"><SectionTitle number="01" eyebrow="FEATURED PRODUCTS" description="The problems I chose, the product decisions I made and what I built.">I built <em>these.</em></SectionTitle><div className="featured-grid">{featured.map((p,i)=><Reveal key={p.id} id={p.id} className={['feature-card', 'feature-'+p.id, p.layout && 'feature-'+p.layout].filter(Boolean).join(' ')} delay={i*110}>
   <button onClick={()=>select(p)} className="art-button" aria-label={'Read '+p.title+' case study'}><ProjectArt id={p.id}/></button><div className="feature-metadata"><span>{p.number} / {p.label}</span><span>VIEW CASE STUDY ↗</span></div><div className="feature-summary"><div><h3>{p.title}</h3><p>{p.subtitle}</p><span>{p.kind}</span></div><button onClick={()=>select(p)} aria-label={'Open '+p.title} className="feature-open">↗</button></div><div className="feature-metrics">{p.metrics.map(([val,lab])=><div key={lab}><strong>{val}</strong><small>{lab}</small></div>)}</div>
 </Reveal>)}</div></section>}
 function Manifesto(){return <section className="manifesto"><div className="wrap"><Reveal><div className="section-index"><span>02 / MY POINT OF VIEW</span><span className="section-index-line"/></div><p>GREAT PRODUCTS<br/>HAPPEN WHERE <em>USER NEEDS</em><br/>MEET <span>REAL ENGINEERING.</span></p><div className="manifesto-foot"><span>ASK BETTER QUESTIONS. MAKE BOLDER THINGS.</span><span>✳</span></div></Reveal></div></section>}
@@ -198,6 +214,6 @@ function CaseModal({item,close}){const ref=useRef(null);useEffect(()=>{
   const prev=document.activeElement;const old=document.body.style.overflow;document.body.style.overflow='hidden';ref.current?.focus();
   const handler=e=>{if(e.key==='Escape')close();if(e.key==='Tab'){const links=ref.current?.querySelectorAll('a[href],button:not([disabled])');if(!links?.length)return;const first=links[0],last=links[links.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}};
   window.addEventListener('keydown',handler);return()=>{document.body.style.overflow=old;window.removeEventListener('keydown',handler);prev?.focus?.();};
-},[close]);return <div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)close();}}><div className="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabIndex={-1} ref={ref}><div className="modal-bar"><span>SELECTED PROJECT / {item.number}</span><button onClick={close}>CLOSE ×</button></div><div className="modal-inside"><span className="modal-label">{item.label}</span><h2 id="modal-title">{item.title}<span>.</span></h2><p className="modal-sub">{item.subtitle}</p><ProjectArt id={item.id}/><div className="modal-metrics">{item.metrics.map(([a,b])=><div key={b}><strong>{a}</strong><span>{b}</span></div>)}</div><div className="modal-block"><span>01 / THE CHALLENGE</span><p>{item.challenge}</p></div><div className="modal-block"><span>02 / WHAT I OWNED</span><ul>{item.work.map(x=><li key={x}>{x}</li>)}</ul></div><div className="modal-block"><span>03 / OUTCOME</span><p>{item.outcome}</p></div><div className="modal-chips">{item.skills.map(t=><span key={t}>{t}</span>)}</div><a className="modal-link" href={item.website} target="_blank" rel="noreferrer">{item.linkLabel} <Arrow diagonal/></a></div></div></div>}
+},[close]);return <div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)close();}}><div className="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabIndex={-1} ref={ref}><div className="modal-bar"><span>SELECTED PROJECT / {item.number}</span><button onClick={close}>CLOSE ×</button></div><div className="modal-inside"><span className="modal-label">{item.label}</span><h2 id="modal-title">{item.title}<span>.</span></h2><p className="modal-sub">{item.subtitle}</p>{item.id==='fitronaut' ? <FitronautScreens/> : <ProjectArt id={item.id}/>}<div className="modal-metrics">{item.metrics.map(([a,b])=><div key={b}><strong>{a}</strong><span>{b}</span></div>)}</div><div className="modal-block"><span>01 / THE CHALLENGE</span><p>{item.challenge}</p></div><div className="modal-block"><span>02 / WHAT I OWNED</span><ul>{item.work.map(x=><li key={x}>{x}</li>)}</ul></div><div className="modal-block"><span>03 / OUTCOME</span><p>{item.outcome}</p></div><div className="modal-chips">{item.skills.map(t=><span key={t}>{t}</span>)}</div><a className="modal-link" href={item.website} target="_blank" rel="noreferrer">{item.linkLabel} <Arrow diagonal/></a></div></div></div>}
 function App(){const [selected,setSelected]=useState(null);useEffect(()=>{document.title='Shaunak Ahluwalia — Product, Engineering & Founder';},[]);return <><ScrollIndicator/><Nav/><main><Hero/><StudioMarquee/><Featured select={setSelected}/><Manifesto/><Experience/><Skills/><Journey/><GithubGraph/><Credentials/><Community/></main><Footer/>{selected&&<CaseModal item={selected} close={()=>setSelected(null)}/>}</>}
 export default App;

@@ -1,0 +1,110 @@
+.fitronaut-cover,
+.fitronaut-screen {
+  background: radial-gradient(ellipse at top left, #ffe7c8, transparent 72%),
+              linear-gradient(145deg, #f1ccab, #de996d);
+}
+
+.fitronaut-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+}
+
+.fitronaut-cover img,
+.fitronaut-screen img {
+  display: block;
+  height: auto;
+  border: 3px solid #26231f;
+  border-radius: 18px;
+  box-shadow: 0 12px 24px #57301e33;
+}
+
+.fitronaut-cover img {
+  width: min(36%, 158px);
+}
+
+.fitronaut-cover img:first-child {
+  transform: translateY(-3%) rotate(-5deg);
+}
+
+.fitronaut-cover img:last-child {
+  transform: translateY(3%) rotate(5deg);
+}
+
+.fitronaut-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 4vw, 40px);
+  margin: 0;
+}
+
+.fitronaut-screen {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.fitronaut-screen img {
+  width: min(100%, 226px);
+}
+
+.fitronaut-gallery h3 {
+  margin: 0 0 14px;
+  font: 750 clamp(24px, 3vw, 32px)/1.1 var(--display);
+  letter-spacing: -.045em;
+}
+
+.fitronaut-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fitronaut-picker button {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid #8a8e83;
+  border-radius: 24px;
+  padding: 9px 12px;
+  font: 600 14px var(--sans);
+  cursor: pointer;
+}
+
+.fitronaut-picker button[aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.fitronaut-picker button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.fitronaut-gallery p {
+  font: 16px/1.5 var(--sans);
+  margin: 14px 0 0;
+}
+
+@media (max-width: 600px) {
+  .fitronaut-gallery {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .fitronaut-screen img {
+    width: min(100%, 255px);
+  }
+}
+
+@media (max-width: 460px) {
+  .fitronaut-cover img {
+    width: min(36%, 116px);
+    border-radius: 14px;
+  }
+}
